@@ -63,14 +63,19 @@ return {
       { "antosha417/nvim-lsp-file-operations", config = true },
     },
     config = function()
-      local lspconfig = require("lspconfig")
       local cmp_nvim_lsp = require("cmp_nvim_lsp")
       local keymap = vim.keymap
       local capabilities = cmp_nvim_lsp.default_capabilities()
 
-      -- Set up julia ls manuanly
-      lspconfig.julials.setup({
-        capabilities = capabilities,
+      vim.lsp.config("*", { capabilities = capabilities })
+
+      vim.lsp.enable({
+        "elixirls",
+        "julials",
+        "ltex_plux",
+        "postgres_lsp",
+        "vtsls",
+        "vue_ls",
       })
 
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -110,19 +115,19 @@ return {
 
           opts.desc = "Go to previous diagnostic"
           keymap.set("n", "[d", function()
-            vim.diagnostic.goto_prev({ float = false })
+            vim.diagnostic.jump({ count = -1, float = false })
           end, opts)
 
           opts.desc = "Go to next diagnostic"
           keymap.set("n", "]d", function()
-            vim.diagnostic.goto_next({ float = false })
+            vim.diagnostic.jump({ count = -1, float = false })
           end, opts)
 
           opts.desc = "Show documentation for what is under cursor"
           keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
           opts.desc = "Restart LSP"
-          keymap.set("n", "<leader>rs", ":LspRestart<Return>", opts)
+          keymap.set("n", "<leader>rs", ":lsp restart<Return>", opts)
         end,
       })
 
