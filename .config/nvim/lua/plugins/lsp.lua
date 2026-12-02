@@ -76,6 +76,7 @@ return {
         "postgres_lsp",
         "vtsls",
         "vue_ls",
+        "rust_analyzer",
       })
 
       vim.api.nvim_create_autocmd("LspAttach", {
