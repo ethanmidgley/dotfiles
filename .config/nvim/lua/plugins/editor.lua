@@ -214,7 +214,7 @@ return {
     dependencies = {
       "hrsh7th/cmp-buffer",
       "hrsh7th/cmp-path",
-      "L3MON4D3/LuaSnip",
+      { "L3MON4D3/LuaSnip", name = vim.g.is_nix and "luasnip" or nil },
       "saadparwaiz1/cmp_luasnip",
       "rafamadriz/friendly-snippets",
     },
